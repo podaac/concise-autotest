@@ -74,7 +74,7 @@ jobs:
           name: test-results
           path: test-results/**
       - name: Succeeded in Completing All Tests
-        uses: LouisBrunner/checks-action@v1.6.1
+        uses: LouisBrunner/checks-action@v3
         if: env.all_tests_succeeded_or_skipped == 'true'
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -115,7 +115,7 @@ jobs:
           labels: |
             failed verification
             bug
-      - uses: mshick/add-pr-comment@v2
+      - uses: mshick/add-pr-comment@v3
         with:
           message: |
             **Action Needed**
@@ -135,7 +135,7 @@ jobs:
         with:
           labels: |
             tests skipped
-      - uses: mshick/add-pr-comment@v2
+      - uses: mshick/add-pr-comment@v3
         with:
           message: |
             **Action Needed**

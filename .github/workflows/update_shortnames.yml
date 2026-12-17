@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Update shortnames for PRs without shortnames
     steps:
-      - uses: getsentry/action-github-app-token@v2
+      - uses: getsentry/action-github-app-token@v4
         name: Get GH App token
         id: podaac-cicd
         with:

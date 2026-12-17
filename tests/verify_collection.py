@@ -111,10 +111,21 @@ def verify_attrs(merged_obj, origin_obj, both_merged):
 
         origin_attr = origin_obj.getncattr(attr)
         if isinstance(origin_attr, np.ndarray):
-            unittest.TestCase().assertTrue(np.array_equal(merged_attr, origin_attr))
+            try:
+                equal = np.array_equal(merged_attr, origin_attr, equal_nan=True)
+            except TypeError:
+                # equal_nan is unsupported for non-numeric dtypes
+                equal = np.array_equal(merged_attr, origin_attr)
+            unittest.TestCase().assertTrue(equal)
         else:
             if attr != "history_json":
-                unittest.TestCase().assertEqual(merged_attr, origin_attr)
+                # NaN != NaN, so compare NaN-aware (e.g. NaN _FillValue)
+                try:
+                    both_nan = bool(np.isnan(merged_attr)) and bool(np.isnan(origin_attr))
+                except (TypeError, ValueError):
+                    both_nan = False
+                if not both_nan:
+                    unittest.TestCase().assertEqual(merged_attr, origin_attr)
 
 
 def verify_variables(merged_group, origin_group, subset_index, both_merged, file=None):

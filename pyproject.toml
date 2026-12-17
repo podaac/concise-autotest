@@ -8,21 +8,21 @@ readme = "README.md"
 packages = [{include = "concise_autotest"}]
 
 [tool.poetry.dependencies]
-python = "^3.10"
+python = "^3.12"
 python-cmr = "^0.13.0"
-harmony-py = "^0.5.1"
+harmony-py = "^1.9.0"
 matplotlib = "^3.7.2"
 netCDF4 = "^1.6.4"
-xarray = "^2024.9.0"
-cf-xarray = "^0.10.0"
-l2ss-py = "^2.12.0"
+xarray = ">=2024.9.0"
+cf-xarray = "^0.11.3"
+l2ss-py = "^3.3.2"
 pygithub = "^2.4.0"
 pytest-xdist = "^3.6.1"
 tenacity = "^9.0.0"
-groq = "^0.13.1"
+groq = "^1.7.0"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^8.2.1"
+pytest = ">=8.2.1"
 pytest-html = "^4.1.1"
 pytest-timeout = "^2.1.0"
 
